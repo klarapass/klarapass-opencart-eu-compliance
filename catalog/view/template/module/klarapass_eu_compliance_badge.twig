@@ -1,0 +1,307 @@
+<div
+  id="klarapass-oc-gpsr-config"
+  hidden
+  data-badge-position="{{ badge_position }}"
+  data-language="{{ language_setting }}"
+  data-manufacturer-name="{{ manufacturer_name }}"
+  data-manufacturer-address="{{ manufacturer_address }}"
+  data-manufacturer-email="{{ manufacturer_email }}"
+  data-eu-rep-name="{{ eu_rep_name }}"
+  data-eu-rep-address="{{ eu_rep_address }}"
+  data-eu-rep-email="{{ eu_rep_email }}"
+  data-safety-warning="{{ safety_warning }}"
+  data-show-triman="{{ show_triman ? 'true' : 'false' }}"
+  data-withdrawal-url="{{ withdrawal_url }}"
+  data-passport-url="{{ passport_url }}"
+></div>
+<script>
+(function () {
+  var LOCALES = {
+    en: {
+      badge: 'EU Safety (GPSR)',
+      title: 'EU Product Safety & Compliance',
+      tag: 'Regulation (EU) 2023/988',
+      mfg: 'Manufacturer (Art. 19a)',
+      rep: 'EU Responsible Person (Art. 19b)',
+      safety: 'Safety & Usage Information (Art. 19d)',
+      triman: 'France Triman / Info-Tri (AGEC)',
+      trimanBody: 'Packaging and recyclable elements: separate for recycling according to local sorting rules (quefairedemesdechets.gouv.fr).',
+      withdrawal: '14-Day EU Right of Withdrawal',
+      passport: 'View Digital Product Passport',
+      close: 'Close EU Product Safety panel',
+      footer: 'EU GPSR disclosure · Zero tracking cookies'
+    },
+    de: {
+      badge: 'EU-Sicherheit (GPSR)',
+      title: 'EU-Produktsicherheit & Angaben',
+      tag: 'Verordnung (EU) 2023/988',
+      mfg: 'Hersteller (Art. 19a)',
+      rep: 'EU-Verantwortliche Person (Art. 19b)',
+      safety: 'Sicherheits- & Warnhinweise (Art. 19d)',
+      triman: 'Frankreich Triman / Info-Tri (AGEC)',
+      trimanBody: 'Verpackungen und recycelbare Bestandteile gemäß den örtlichen Trennvorschriften entsorgen (quefairedemesdechets.gouv.fr).',
+      withdrawal: '14-tägiges EU-Widerrufsrecht',
+      passport: 'Digitalen Produktpass öffnen',
+      close: 'EU-Produktsicherheit schließen',
+      footer: 'EU-GPSR Pflichtangaben · Ohne Tracking-Cookies'
+    },
+    fr: {
+      badge: 'Sécurité UE (RSGP)',
+      title: 'Sécurité Produits UE & Conformité',
+      tag: 'Règlement (UE) 2023/988',
+      mfg: 'Fabricant (Art. 19a)',
+      rep: 'Personne Responsable UE (Art. 19b)',
+      safety: 'Avertissements & Sécurité (Art. 19d)',
+      triman: 'Triman / Info-Tri (Loi AGEC)',
+      trimanBody: 'Emballages et éléments recyclables : pensez au tri sélectif selon les consignes locales (quefairedemesdechets.gouv.fr).',
+      withdrawal: 'Droit de rétractation UE (14 jours)',
+      passport: 'Ouvrir le Passeport Produit Numérique',
+      close: 'Fermer le panneau Sécurité UE',
+      footer: 'Mentions RSGP UE · Sans cookies de suivi'
+    },
+    es: {
+      badge: 'Seguridad UE (GPSR)',
+      title: 'Seguridad de Productos UE',
+      tag: 'Reglamento (UE) 2023/988',
+      mfg: 'Fabricante (Art. 19a)',
+      rep: 'Persona Responsable UE (Art. 19b)',
+      safety: 'Advertencias de Seguridad (Art. 19d)',
+      triman: 'Francia Triman / Info-Tri (AGEC)',
+      trimanBody: 'Envases y elementos reciclables: sepárelos según las normas locales de reciclaje (quefairedemesdechets.gouv.fr).',
+      withdrawal: 'Derecho de desistimiento UE (14 días)',
+      passport: 'Ver Pasaporte Digital de Producto',
+      close: 'Cerrar panel de Seguridad UE',
+      footer: 'Información GPSR UE · Sin cookies de seguimiento'
+    },
+    it: {
+      badge: 'Sicurezza UE (GPSR)',
+      title: 'Sicurezza Prodotti UE',
+      tag: 'Regolamento (UE) 2023/988',
+      mfg: 'Produttore (Art. 19a)',
+      rep: 'Persona Responsabile UE (Art. 19b)',
+      safety: 'Avvertenze di Sicurezza (Art. 19d)',
+      triman: 'Francia Triman / Info-Tri (AGEC)',
+      trimanBody: 'Imballaggi ed elementi riciclabili: separa per la raccolta differenziata locale (quefairedemesdechets.gouv.fr).',
+      withdrawal: 'Diritto di recesso UE (14 giorni)',
+      passport: 'Apri Passaporto Digitale Prodotto',
+      close: 'Chiudi pannello Sicurezza UE',
+      footer: 'Informativa GPSR UE · Nessun cookie di tracciamento'
+    },
+    tr: {
+      badge: 'AB Güvenlik (GPSR)',
+      title: 'AB Ürün Güvenliği ve Uyumluluk',
+      tag: 'AB Yönetmeliği (EU) 2023/988',
+      mfg: 'Üretici Bilgileri (Madde 19a)',
+      rep: 'AB Sorumlu Kişisi (Madde 19b)',
+      safety: 'Güvenlik ve Kullanım Uyarıları (Madde 19d)',
+      triman: 'Fransa Triman / Info-Tri (AGEC)',
+      trimanBody: 'Ambalaj ve geri dönüştürülebilir parçaları yerel ayrıştırma kurallarına göre geri dönüşüme kazandırın (quefairedemesdechets.gouv.fr).',
+      withdrawal: '14 Günlük AB Cayma Hakkı',
+      passport: 'Dijital Ürün Pasaportunu Aç',
+      close: 'AB Ürün Güvenliği panelini kapat',
+      footer: 'AB GPSR zorunlu bildirimi · Takip çerezi içermez'
+    }
+  };
+
+  function safeUrl(raw) {
+    if (!raw) return '';
+    try {
+      var u = new URL(raw);
+      return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '';
+    } catch (e) {
+      return '';
+    }
+  }
+
+  function resolveLang(setting) {
+    var s = (setting || 'auto').toLowerCase();
+    if (LOCALES[s]) return s;
+    var doc = (document.documentElement.lang || navigator.language || 'en').slice(0, 2).toLowerCase();
+    return LOCALES[doc] ? doc : 'en';
+  }
+
+  function makeSection(heading, lines, contact) {
+    var sec = document.createElement('section');
+    sec.className = 'kp-sec';
+    var lbl = document.createElement('div');
+    lbl.className = 'kp-lbl';
+    lbl.textContent = heading;
+    sec.appendChild(lbl);
+    for (var i = 0; i < lines.length; i++) {
+      if (!lines[i]) continue;
+      var p = document.createElement('p');
+      p.className = i === 0 ? 'kp-val kp-b' : 'kp-val';
+      p.textContent = lines[i];
+      sec.appendChild(p);
+    }
+    if (contact) {
+      var u = safeUrl(contact);
+      if (u) {
+        var a = document.createElement('a');
+        a.className = 'kp-a';
+        a.href = u;
+        a.target = '_blank';
+        a.rel = 'noopener noreferrer';
+        a.textContent = contact;
+        sec.appendChild(a);
+      } else if (contact.indexOf('@') > 0 && contact.indexOf(' ') === -1) {
+        var m = document.createElement('a');
+        m.className = 'kp-a';
+        m.href = 'mailto:' + contact;
+        m.textContent = contact;
+        sec.appendChild(m);
+      } else {
+        var c = document.createElement('p');
+        c.className = 'kp-val';
+        c.textContent = contact;
+        sec.appendChild(c);
+      }
+    }
+    return sec;
+  }
+
+  function mount() {
+    var cfg = document.getElementById('klarapass-oc-gpsr-config');
+    if (!cfg || document.getElementById('klarapass-oc-gpsr-host')) return;
+    var d = cfg.dataset;
+    var pos = d.badgePosition === 'bottom-right' ? 'right' : 'left';
+    var t = LOCALES[resolveLang(d.language)];
+    var withdrawal = safeUrl(d.withdrawalUrl || '');
+    var passport = safeUrl(d.passportUrl || '');
+
+    var host = document.createElement('div');
+    host.id = 'klarapass-oc-gpsr-host';
+    var sr = host.attachShadow({ mode: 'open' });
+
+    var style = document.createElement('style');
+    style.textContent = ':host{all:initial;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Inter,sans-serif}'
+      + '.kp-btn{position:fixed;bottom:18px;' + pos + ':18px;z-index:2147483000;display:inline-flex;align-items:center;gap:7px;padding:9px 14px;border-radius:999px;border:1px solid rgba(15,23,42,.15);background:#0f172a;color:#fff;font-size:12.5px;font-weight:600;line-height:1;cursor:pointer;box-shadow:0 6px 20px rgba(15,23,42,.22)}'
+      + '.kp-btn:hover{background:#1e293b}'
+      + '.kp-bg{position:fixed;inset:0;z-index:2147483001;background:rgba(15,23,42,.45);display:none;align-items:flex-end;justify-content:' + (pos === 'right' ? 'flex-end' : 'flex-start') + ';padding:16px;box-sizing:border-box}'
+      + '.kp-bg[data-open="true"]{display:flex}'
+      + '.kp-dlg{width:100%;max-width:390px;max-height:calc(100vh - 32px);overflow-y:auto;background:#fff;color:#0f172a;border-radius:14px;box-shadow:0 18px 48px rgba(15,23,42,.28);border:1px solid #e2e8f0}'
+      + '.kp-hd{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:16px 18px 12px;border-bottom:1px solid #e2e8f0}'
+      + '.kp-tt{margin:0;font-size:15px;font-weight:700}'
+      + '.kp-tg{display:inline-block;margin-top:4px;font-size:11px;font-weight:600;color:#047857;background:#ecfdf5;border:1px solid #a7f3d0;border-radius:999px;padding:2px 8px}'
+      + '.kp-x{background:transparent;border:1px solid #e2e8f0;border-radius:8px;width:30px;height:30px;font-size:18px;cursor:pointer;color:#334155}'
+      + '.kp-bd{padding:14px 18px;display:flex;flex-direction:column;gap:12px}'
+      + '.kp-sec{padding-bottom:10px;border-bottom:1px solid #f1f5f9}.kp-sec:last-child{border-bottom:none;padding-bottom:0}'
+      + '.kp-lbl{font-size:10.5px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:#64748b;margin-bottom:4px}'
+      + '.kp-val{margin:0 0 2px;font-size:13px;line-height:1.45;color:#334155;word-break:break-word}.kp-b{font-weight:600;color:#0f172a}'
+      + '.kp-a{color:#0369a1;font-size:13px;text-decoration:underline;word-break:break-all}'
+      + '.kp-act{display:flex;flex-direction:column;gap:8px;padding-top:4px}'
+      + '.kp-cta{display:block;text-align:center;padding:9px 12px;border-radius:8px;font-size:12.5px;font-weight:600;text-decoration:none;background:#0f172a;color:#fff}'
+      + '.kp-cta.s{background:#f1f5f9;color:#0f172a;border:1px solid #cbd5e1}'
+      + '.kp-ft{padding:10px 18px 14px;font-size:11px;color:#64748b;border-top:1px solid #f1f5f9;background:#f8fafc;border-radius:0 0 14px 14px}';
+    sr.appendChild(style);
+
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.className = 'kp-btn';
+    btn.setAttribute('aria-haspopup', 'dialog');
+    btn.setAttribute('aria-expanded', 'false');
+    btn.textContent = '✓ ' + t.badge;
+
+    var bg = document.createElement('div');
+    bg.className = 'kp-bg';
+    bg.setAttribute('data-open', 'false');
+
+    var dlg = document.createElement('div');
+    dlg.className = 'kp-dlg';
+    dlg.setAttribute('role', 'dialog');
+    dlg.setAttribute('aria-modal', 'true');
+    dlg.setAttribute('aria-label', t.title);
+
+    var hd = document.createElement('div');
+    hd.className = 'kp-hd';
+    var hl = document.createElement('div');
+    var tt = document.createElement('p');
+    tt.className = 'kp-tt';
+    tt.textContent = t.title;
+    var tg = document.createElement('span');
+    tg.className = 'kp-tg';
+    tg.textContent = t.tag;
+    hl.appendChild(tt);
+    hl.appendChild(tg);
+    var closeBtn = document.createElement('button');
+    closeBtn.type = 'button';
+    closeBtn.className = 'kp-x';
+    closeBtn.setAttribute('aria-label', t.close);
+    closeBtn.textContent = '×';
+    hd.appendChild(hl);
+    hd.appendChild(closeBtn);
+
+    var bd = document.createElement('div');
+    bd.className = 'kp-bd';
+    if (d.manufacturerName || d.manufacturerAddress || d.manufacturerEmail) {
+      bd.appendChild(makeSection(t.mfg, [d.manufacturerName || '', d.manufacturerAddress || ''], d.manufacturerEmail || ''));
+    }
+    if (d.euRepName || d.euRepAddress || d.euRepEmail) {
+      bd.appendChild(makeSection(t.rep, [d.euRepName || '', d.euRepAddress || ''], d.euRepEmail || ''));
+    }
+    if (d.safetyWarning) {
+      bd.appendChild(makeSection(t.safety, [d.safetyWarning]));
+    }
+    if (d.showTriman === 'true') {
+      bd.appendChild(makeSection(t.triman, [t.trimanBody]));
+    }
+    if (passport || withdrawal) {
+      var act = document.createElement('div');
+      act.className = 'kp-act';
+      if (passport) {
+        var pl = document.createElement('a');
+        pl.className = 'kp-cta';
+        pl.href = passport;
+        pl.target = '_blank';
+        pl.rel = 'noopener noreferrer';
+        pl.textContent = t.passport;
+        act.appendChild(pl);
+      }
+      if (withdrawal) {
+        var wl = document.createElement('a');
+        wl.className = 'kp-cta s';
+        wl.href = withdrawal;
+        wl.target = '_blank';
+        wl.rel = 'noopener noreferrer';
+        wl.textContent = t.withdrawal;
+        act.appendChild(wl);
+      }
+      bd.appendChild(act);
+    }
+
+    var ft = document.createElement('div');
+    ft.className = 'kp-ft';
+    ft.textContent = t.footer;
+
+    dlg.appendChild(hd);
+    dlg.appendChild(bd);
+    dlg.appendChild(ft);
+    bg.appendChild(dlg);
+
+    function close() {
+      bg.setAttribute('data-open', 'false');
+      btn.setAttribute('aria-expanded', 'false');
+      btn.focus();
+    }
+    function open() {
+      bg.setAttribute('data-open', 'true');
+      btn.setAttribute('aria-expanded', 'true');
+      closeBtn.focus();
+    }
+    btn.addEventListener('click', open);
+    closeBtn.addEventListener('click', close);
+    bg.addEventListener('click', function (e) { if (e.target === bg) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && bg.getAttribute('data-open') === 'true') close(); });
+
+    sr.appendChild(btn);
+    sr.appendChild(bg);
+    document.body.appendChild(host);
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', mount);
+  } else {
+    mount();
+  }
+})();
+</script>
