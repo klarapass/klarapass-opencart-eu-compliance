@@ -1,0 +1,158 @@
+{{ header }}{{ column_left }}
+<div id="content">
+  <div class="page-header">
+    <div class="container-fluid">
+      <div class="float-end">
+        <button type="submit" form="form-klarapass-eu-compliance" data-bs-toggle="tooltip" title="{{ button_save }}" class="btn btn-primary"><i class="fa-solid fa-save"></i></button>
+        <a href="{{ back }}" data-bs-toggle="tooltip" title="{{ button_back }}" class="btn btn-light"><i class="fa-solid fa-reply"></i></a>
+      </div>
+      <h1>{{ heading_title }}</h1>
+      <ol class="breadcrumb">
+        {% for breadcrumb in breadcrumbs %}
+          <li class="breadcrumb-item"><a href="{{ breadcrumb.href }}">{{ breadcrumb.text }}</a></li>
+        {% endfor %}
+      </ol>
+    </div>
+  </div>
+  <div class="container-fluid">
+    <div class="card">
+      <div class="card-header"><i class="fa-solid fa-shield-halved"></i> {{ text_edit }}</div>
+      <div class="card-body">
+        <form id="form-klarapass-eu-compliance" action="{{ save }}" method="post" data-oc-toggle="ajax">
+          <fieldset>
+            <legend>{{ text_section_display }}</legend>
+            <div class="row mb-3">
+              <label for="input-status" class="col-sm-2 col-form-label">{{ entry_status }}</label>
+              <div class="col-sm-10">
+                <div class="form-check form-switch form-switch-lg">
+                  <input type="hidden" name="module_klarapass_eu_compliance_status" value="0"/>
+                  <input type="checkbox" name="module_klarapass_eu_compliance_status" value="1" id="input-status" class="form-check-input"{% if module_klarapass_eu_compliance_status %} checked{% endif %}/>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-show-badge" class="col-sm-2 col-form-label">{{ entry_show_badge }}</label>
+              <div class="col-sm-10">
+                <div class="form-check form-switch form-switch-lg">
+                  <input type="hidden" name="module_klarapass_eu_compliance_show_badge" value="0"/>
+                  <input type="checkbox" name="module_klarapass_eu_compliance_show_badge" value="1" id="input-show-badge" class="form-check-input"{% if module_klarapass_eu_compliance_show_badge %} checked{% endif %}/>
+                </div>
+                <div class="form-text">{{ help_show_badge }}</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-badge-position" class="col-sm-2 col-form-label">{{ entry_badge_position }}</label>
+              <div class="col-sm-4">
+                <select name="module_klarapass_eu_compliance_badge_position" id="input-badge-position" class="form-select">
+                  <option value="bottom-left"{% if module_klarapass_eu_compliance_badge_position == 'bottom-left' %} selected{% endif %}>{{ text_position_left }}</option>
+                  <option value="bottom-right"{% if module_klarapass_eu_compliance_badge_position == 'bottom-right' %} selected{% endif %}>{{ text_position_right }}</option>
+                </select>
+              </div>
+              <label for="input-language" class="col-sm-2 col-form-label">{{ entry_language }}</label>
+              <div class="col-sm-4">
+                <select name="module_klarapass_eu_compliance_language" id="input-language" class="form-select">
+                  <option value="auto"{% if module_klarapass_eu_compliance_language == 'auto' %} selected{% endif %}>{{ text_lang_auto }}</option>
+                  <option value="en"{% if module_klarapass_eu_compliance_language == 'en' %} selected{% endif %}>English (EN)</option>
+                  <option value="de"{% if module_klarapass_eu_compliance_language == 'de' %} selected{% endif %}>Deutsch (DE)</option>
+                  <option value="fr"{% if module_klarapass_eu_compliance_language == 'fr' %} selected{% endif %}>Français (FR)</option>
+                  <option value="es"{% if module_klarapass_eu_compliance_language == 'es' %} selected{% endif %}>Español (ES)</option>
+                  <option value="it"{% if module_klarapass_eu_compliance_language == 'it' %} selected{% endif %}>Italiano (IT)</option>
+                  <option value="tr"{% if module_klarapass_eu_compliance_language == 'tr' %} selected{% endif %}>Türkçe (TR)</option>
+                </select>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-4">
+            <legend>{{ text_section_manufacturer }}</legend>
+            <div class="row mb-3 required">
+              <label for="input-manufacturer-name" class="col-sm-2 col-form-label">{{ entry_manufacturer_name }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_manufacturer_name" value="{{ module_klarapass_eu_compliance_manufacturer_name }}" placeholder="e.g. Nordic Craft Studio GmbH" id="input-manufacturer-name" class="form-control"/>
+                <div id="error-manufacturer-name" class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="row mb-3 required">
+              <label for="input-manufacturer-address" class="col-sm-2 col-form-label">{{ entry_manufacturer_address }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_manufacturer_address" value="{{ module_klarapass_eu_compliance_manufacturer_address }}" placeholder="Street, postal code, city, country" id="input-manufacturer-address" class="form-control"/>
+                <div id="error-manufacturer-address" class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="row mb-3 required">
+              <label for="input-manufacturer-email" class="col-sm-2 col-form-label">{{ entry_manufacturer_email }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_manufacturer_email" value="{{ module_klarapass_eu_compliance_manufacturer_email }}" placeholder="safety@yourbrand.eu or https://yourbrand.eu/contact" id="input-manufacturer-email" class="form-control"/>
+                <div id="error-manufacturer-email" class="invalid-feedback"></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-4">
+            <legend>{{ text_section_eu_rep }}</legend>
+            <div class="row mb-3">
+              <label for="input-eu-rep-name" class="col-sm-2 col-form-label">{{ entry_eu_rep_name }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_eu_rep_name" value="{{ module_klarapass_eu_compliance_eu_rep_name }}" placeholder="e.g. EU Compliance Services GmbH" id="input-eu-rep-name" class="form-control"/>
+                <div class="form-text">{{ help_eu_rep }}</div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-eu-rep-address" class="col-sm-2 col-form-label">{{ entry_eu_rep_address }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_eu_rep_address" value="{{ module_klarapass_eu_compliance_eu_rep_address }}" placeholder="Street, postal code, city, EU country" id="input-eu-rep-address" class="form-control"/>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-eu-rep-email" class="col-sm-2 col-form-label">{{ entry_eu_rep_email }}</label>
+              <div class="col-sm-10">
+                <input type="text" name="module_klarapass_eu_compliance_eu_rep_email" value="{{ module_klarapass_eu_compliance_eu_rep_email }}" placeholder="eu-rep@example.eu" id="input-eu-rep-email" class="form-control"/>
+              </div>
+            </div>
+          </fieldset>
+
+          <fieldset class="mt-4">
+            <legend>{{ text_section_extras }}</legend>
+            <div class="row mb-3">
+              <label for="input-safety-warning" class="col-sm-2 col-form-label">{{ entry_safety_warning }}</label>
+              <div class="col-sm-10">
+                <textarea name="module_klarapass_eu_compliance_safety_warning" rows="3" id="input-safety-warning" class="form-control">{{ module_klarapass_eu_compliance_safety_warning }}</textarea>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-show-triman" class="col-sm-2 col-form-label">{{ entry_show_triman }}</label>
+              <div class="col-sm-10">
+                <div class="form-check form-switch form-switch-lg">
+                  <input type="hidden" name="module_klarapass_eu_compliance_show_triman" value="0"/>
+                  <input type="checkbox" name="module_klarapass_eu_compliance_show_triman" value="1" id="input-show-triman" class="form-check-input"{% if module_klarapass_eu_compliance_show_triman %} checked{% endif %}/>
+                </div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-withdrawal-url" class="col-sm-2 col-form-label">{{ entry_withdrawal_url }}</label>
+              <div class="col-sm-10">
+                <input type="url" name="module_klarapass_eu_compliance_withdrawal_url" value="{{ module_klarapass_eu_compliance_withdrawal_url }}" placeholder="https://yourstore.com/returns" id="input-withdrawal-url" class="form-control"/>
+                <div class="form-text">{{ help_withdrawal_url }}</div>
+                <div id="error-withdrawal-url" class="invalid-feedback"></div>
+              </div>
+            </div>
+            <div class="row mb-3">
+              <label for="input-passport-url" class="col-sm-2 col-form-label">{{ entry_passport_url }}</label>
+              <div class="col-sm-10">
+                <input type="url" name="module_klarapass_eu_compliance_passport_url" value="{{ module_klarapass_eu_compliance_passport_url }}" placeholder="https://klarapass.com/p/your-brand" id="input-passport-url" class="form-control"/>
+                <div class="form-text">{{ help_passport_url }}</div>
+                <div id="error-passport-url" class="invalid-feedback"></div>
+              </div>
+            </div>
+          </fieldset>
+
+          <div class="alert alert-light border mt-4 mb-0">
+            <strong>KlaraPass EU Compliance:</strong> {{ text_klarapass_note }}
+            <a href="https://klarapass.com/guides/eu-gpsr-checklist" target="_blank" rel="noopener noreferrer" class="ms-2">EU GPSR Art. 19 Guide &rarr;</a>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+{{ footer }}
